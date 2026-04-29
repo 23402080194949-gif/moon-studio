@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Moon Studio - Notes</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(#e6d6ff, #c9a7ff);
+    text-align: center;
+    margin: 0;
+}
+
+h1 {
+    padding: 20px;
+    color: #3a2a5a;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+}
+
+input {
+    width: 60%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    background: #7f48c7;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5a2fa0;
+}
+
+.note {
+    background: #ffffffaa;
+    margin: 10px auto;
+    padding: 15px;
+    border-radius: 10px;
+    width: 60%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.delete {
+    background: red;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📝 Moon Studio - Notes</h1>
+
+<div class="container">
+    <input type="text" id="noteInput" placeholder="Escribe una nota...">
+    <button onclick="addNote()">Agregar</button>
+
+    <div id="notesList"></div>
+</div>
+
+<script>
+function addNote() {
+    let input = document.getElementById("noteInput");
+    let noteText = input.value;
+
+    if (noteText === "") return;
+
+    let noteDiv = document.createElement("div");
+    noteDiv.className = "note";
+
+    let text = document.createElement("span");
+    text.innerText = noteText;
+
+    let deleteBtn = document.createElement("button");
+    deleteBtn.innerText = "X";
+    deleteBtn.className = "delete";
+    deleteBtn.onclick = function() {
+        noteDiv.remove();
+    };
+
+    noteDiv.appendChild(text);
+    noteDiv.appendChild(deleteBtn);
+
+    document.getElementById("notesList").appendChild(noteDiv);
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>
